@@ -6,12 +6,6 @@
 	"type": "object",
 	"additionalProperties": false,
 	"properties": {
-		"credentialStoreFragmentName": {
-			"$ref": "../../common/patterns/string-schema.json"
-		},
-		"decryptionFragmentName": {
-			"$ref": "../../common/patterns/string-schema.json"
-		},
 		"processing": {
 			"$ref": "../../common/objects/processing-schema.json"
 		},
