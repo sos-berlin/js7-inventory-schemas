@@ -18,9 +18,6 @@
 	],
 	"additionalProperties": false,
 	"properties": {
-		"alternativeSmbFragmentName": {
-			"$ref": "common-defs-schema.json#/$defs/fragmentNameRef"
-		},
 		"connection": {
 			"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.smb.SmbConnection",
 			"type": "object",

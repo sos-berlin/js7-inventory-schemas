@@ -87,6 +87,9 @@
 		},
 		"notificationTriggers": {
 			"$ref": "notificationTriggers-schema.json"
+		},
+		"systemPropertyFile": {
+			"$ref": "../common/patterns/string-schema.json"
 		}
 	}
 }
