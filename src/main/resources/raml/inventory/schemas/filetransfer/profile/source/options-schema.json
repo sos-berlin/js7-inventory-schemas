@@ -12,7 +12,7 @@
 			"$ref": "checkSteadyState-schema.json"
 		},
 		"checkIntegrityHash": {
-			"$ref": "checkIntegrityHash-schema.json"
+			"$ref": "../../common/patterns/boolean-schema.json"
 		},
 		"maxFiles": {
 			"$ref": "../../common/patterns/signedNumber-schema.json"
