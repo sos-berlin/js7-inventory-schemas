@@ -11,7 +11,17 @@
 			"additionalProperties": false,
 			"properties": {
 				"commandBeforeFile": {
-					"$ref": "../patterns/string-schema.json"
+					"javaType": "com.sos.inventory.model.filetransfer.common.CommandBeforeFile",
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"command": {
+							"$ref": "../patterns/string-schema.json"
+						},
+						"enableForSkippedTransfer": {
+							"$ref": "../patterns/boolean-schema.json"
+						}
+					}
 				},
 				"commandBeforeOperation": {
 					"$ref": "../patterns/string-schema.json"
@@ -24,7 +34,17 @@
 			"additionalProperties": false,
 			"properties": {
 				"commandAfterFile": {
-					"$ref": "../patterns/string-schema.json"
+					"javaType": "com.sos.inventory.model.filetransfer.common.CommandAfterFile",
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"command": {
+							"$ref": "../patterns/string-schema.json"
+						},
+						"disableForSkippedTransfer": {
+							"$ref": "../patterns/boolean-schema.json"
+						}
+					}
 				},
 				"commandAfterOperationOnSuccess": {
 					"$ref": "../patterns/string-schema.json"
