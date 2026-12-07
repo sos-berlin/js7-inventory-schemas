@@ -6,13 +6,14 @@
 	"description": "Rename rule. Usable by any profile.",
 	"additionalProperties": false,
 	"required": [
-		"replaceWhat"
+		"search",
+		"replace"
 	],
 	"properties": {
-		"replaceWhat": {
+		"search": {
 			"$ref": "../../common/patterns/string-schema.json"
 		},
-		"replaceWith": {
+		"replace": {
 			"$ref": "../../common/patterns/string-schema.json"
 		}
 	}
