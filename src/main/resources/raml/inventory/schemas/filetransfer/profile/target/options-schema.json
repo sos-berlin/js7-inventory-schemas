@@ -29,17 +29,17 @@
 			"type": "object",
 			"additionalProperties": false,
 			"required": [
-				"cumulativeFilename",
-				"cumulativeFileSeparator"
+				"filename",
+				"separator"
 			],
 			"properties": {
-				"cumulativeFileDelete": {
+				"delete": {
 					"$ref": "../../common/patterns/boolean-schema.json"
 				},
-				"cumulativeFilename": {
+				"filename": {
 					"$ref": "../../common/patterns/string-schema.json"
 				},
-				"cumulativeFileSeparator": {
+				"separator": {
 					"$ref": "../../common/patterns/string-schema.json"
 				}
 			}
@@ -49,7 +49,7 @@
 			"type": "object",
 			"additionalProperties": false,
 			"properties": {
-				"compressedFileExtension": {
+				"extension": {
 					"$ref": "../../common/patterns/string-schema.json"
 				}
 			}

@@ -5,22 +5,22 @@
 	"type": "object",
 	"additionalProperties": false,
 	"properties": {
-		"resultSetFile": {
+		"file": {
 			"$ref": "../../common/patterns/string-schema.json"
 		},
-		"checkResultSetCount": {
+		"countCheck": {
 			"javaType": "com.sos.inventory.model.filetransfer.profile.source.CheckResultSetCount",
 			"type": "object",
 			"additionalProperties": false,
 			"required": [
-				"expectedResultSetCount",
-				"raiseErrorIfResultSetIs"
+				"expectedCount",
+				"raiseErrorIf"
 			],
 			"properties": {
-				"expectedResultSetCount": {
+				"expectedCount": {
 					"$ref": "../../common/patterns/number-schema.json"
 				},
-				"raiseErrorIfResultSetIs": {
+				"raiseErrorIf": {
 					"$ref": "../../common/patterns/string-schema.json"
 				}
 			}

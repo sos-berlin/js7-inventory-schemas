@@ -5,10 +5,10 @@
 	"type": "object",
 	"additionalProperties": false,
 	"properties": {
-		"pollInterval": {
+		"interval": {
 			"$ref": "../../common/patterns/durationSeconds-schema.json"
 		},
-		"pollTimeout": {
+		"timeout": {
 			"$ref": "../../common/patterns/durationMinutes-schema.json"
 		},
 		"minFiles": {
@@ -17,13 +17,13 @@
 		"waitForSourceFolder": {
 			"$ref": "../../common/patterns/boolean-schema.json"
 		},
-		"pollingServer": {
+		"server": {
 			"$ref": "../../common/patterns/boolean-schema.json"
 		},
-		"pollingServerDuration": {
+		"serverDuration": {
 			"$ref": "../../common/patterns/durationSeconds-schema.json"
 		},
-		"pollForever": {
+		"forever": {
 			"$ref": "../../common/patterns/boolean-schema.json"
 		}
 	}
