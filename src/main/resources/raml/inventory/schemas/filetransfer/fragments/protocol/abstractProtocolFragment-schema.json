@@ -21,8 +21,12 @@
 		"decryptionFragmentName": {
 			"$ref": "common-defs-schema.json#/$defs/fragmentNameRef"
 		},
-		"alternativeFragmentName": {
-			"$ref": "common-defs-schema.json#/$defs/fragmentNameRef"
+		"alternativeFragmentNames": {
+			"type": "array",
+			"description": "Alternative protocol fragment names.",
+			"items": {
+				"$ref": "../../common/patterns/string-schema.json"
+			}
 		}
 	}
 }
