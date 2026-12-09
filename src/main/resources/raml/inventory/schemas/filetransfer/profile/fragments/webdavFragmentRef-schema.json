@@ -20,18 +20,27 @@
 		"rename": {
 			"$ref": "../common/rename-schema.json"
 		},
-		"postProcessing": {
+		"processing": {
+			"title": "WebDAV processing options.",
+			"javaType": "com.sos.inventory.model.filetransfer.profile.fragments.WebdavFragmentRefProcessing",
 			"type": "object",
 			"additionalProperties": false,
 			"properties": {
-				"commandAfterOperationOnSuccess": {
-					"$ref": "../../common/patterns/string-schema.json"
-				},
-				"commandAfterOperationOnError": {
-					"$ref": "../../common/patterns/string-schema.json"
-				},
-				"commandAfterOperationFinal": {
-					"$ref": "../../common/patterns/string-schema.json"
+				"postProcessing": {
+					"javaType": "com.sos.inventory.model.filetransfer.profile.fragments.WebdavFragmentRefPostProcessing",
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"commandAfterOperationOnSuccess": {
+							"$ref": "../../common/patterns/string-schema.json"
+						},
+						"commandAfterOperationOnError": {
+							"$ref": "../../common/patterns/string-schema.json"
+						},
+						"commandAfterOperationFinal": {
+							"$ref": "../../common/patterns/string-schema.json"
+						}
+					}
 				}
 			}
 		}

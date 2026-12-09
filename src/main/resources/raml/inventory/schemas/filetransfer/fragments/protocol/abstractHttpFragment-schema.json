@@ -27,8 +27,8 @@
 		"connection": {
 			"$ref": "common-defs-schema.json#/$defs/urlConnection"
 		},
-		"authentication": {
-			"$ref": "common-defs-schema.json#/$defs/basicAuthentication"
+		"ssl": {
+			"$ref": "common-defs-schema.json#/$defs/ssl"
 		},
 		"httpHeaders": {
 			"$ref": "../../common/objects/httpHeaders-schema.json"

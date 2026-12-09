@@ -4,18 +4,13 @@
 	"_comment": "allOf is present for validator and documentation only. jsonschema2pojo uses 'extends' for code generation. allOf ensures the validator applies the base required fields.",
 	"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.WebdavFragment",
 	"extends": {
-		"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.AWebdavFragment"
+		"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.HttpFragment"
 	},
 	"allOf": [
 		{
-			"$ref": "abstractWebdavFragment-schema.json"
+			"$ref": "httpFragment-schema.json"
 		}
 	],
 	"type": "object",
-	"additionalProperties": false,
-	"properties": {
-		"ssl": {
-			"$ref": "common-defs-schema.json#/$defs/ssl"
-		}
-	}
+	"additionalProperties": false
 }

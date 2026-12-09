@@ -1,6 +1,6 @@
 {
 	"$schema": "http://json-schema.org/draft-04/schema#",
-	"title": "SSH processing options.",
+	"title": "Processing options.",
 	"javaType": "com.sos.inventory.model.filetransfer.common.Processing",
 	"type": "object",
 	"additionalProperties": false,

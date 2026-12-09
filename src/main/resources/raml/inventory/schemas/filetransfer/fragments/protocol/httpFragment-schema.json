@@ -14,8 +14,8 @@
 	"type": "object",
 	"additionalProperties": false,
 	"properties": {
-		"ssl": {
-			"$ref": "common-defs-schema.json#/$defs/ssl"
+		"authentication": {
+			"$ref": "common-defs-schema.json#/$defs/basicAuthentication"
 		}
 	}
 }

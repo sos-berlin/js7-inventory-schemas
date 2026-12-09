@@ -85,10 +85,7 @@
 					"$ref": "../../common/patterns/string-schema.json"
 				},
 				"excludedDirectories": {
-					"type": "array",
-					"items": {
-						"$ref": "../../common/patterns/string-schema.json"
-					}
+					"$ref": "../../common/patterns/string-schema.json"
 				},
 				"recursive": {
 					"$ref": "../../common/patterns/boolean-schema.json"
