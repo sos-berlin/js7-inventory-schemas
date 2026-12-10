@@ -101,7 +101,7 @@
 				"$ref": "../common/string255-schema.json"
 			}
 		},
-		"profileName": {
+		"fileTransferProfileName": {
 			"$ref": "../common/string255-schema.json"
 		},
 		"title": {
