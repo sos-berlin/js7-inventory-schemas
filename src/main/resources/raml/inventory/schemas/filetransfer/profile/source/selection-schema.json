@@ -75,7 +75,8 @@
 			"type": "object",
 			"additionalProperties": false,
 			"required": [
-				"fileSpec"
+				"fileSpec",
+				"directory"
 			],
 			"properties": {
 				"fileSpec": {
