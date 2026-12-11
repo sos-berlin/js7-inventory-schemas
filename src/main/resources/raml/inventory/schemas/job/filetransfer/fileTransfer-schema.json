@@ -1,0 +1,15 @@
+{
+	"title": "job file transfer",
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"javaType": "com.sos.inventory.model.job.filetransfer.JobFileTransfer",
+	"type": "object",
+	"required": [
+		"profileName"
+	],
+	"properties": {
+		"profileName": {
+			"$ref": "../../common/string255-schema.json"
+		}
+	},
+	"additionalProperties": false
+}

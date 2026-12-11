@@ -22,20 +22,20 @@
 		"subagentClusterId": {
 			"alias": "subagentSelectionId",
 			"type": "string",
-  			"pattern": "^[^<>]*$",
-  			"maxLength": 255,
-  			"minLength": 1
+			"pattern": "^[^<>]*$",
+			"maxLength": 255,
+			"minLength": 1
 		},
 		"subagentClusterIdExpr": {
 			"alias": "subagentSelectionIdExpr",
 			"type": "string",
-  			"pattern": "^[^<>]*$",
-  			"maxLength": 255,
-  			"minLength": 1
+			"pattern": "^[^<>]*$",
+			"maxLength": 255,
+			"minLength": 1
 		},
 		"withSubagentClusterIdExpr": {
 			"type": "boolean",
-			"default": false	
+			"default": false
 		},
 		"executable": {
 			"javaType": "com.sos.inventory.model.job.Executable",
@@ -48,24 +48,24 @@
 				}
 			]
 		},
-		"admissionTimeScheme" : {
-			"$ref" : "admissionTimeScheme-schema.json" 
+		"admissionTimeScheme": {
+			"$ref": "admissionTimeScheme-schema.json"
 		},
 		"skipIfNoAdmissionForOrderDay": {
 			"alias": "skipIfNoAdmissionStartForOrderDay",
 			"type": "boolean",
 			"default": false
 		},
-        "killAtEndOfAdmissionPeriod": {
-            "type": "boolean",
-            "default": false
-        },
+		"killAtEndOfAdmissionPeriod": {
+			"type": "boolean",
+			"default": false
+		},
 		"returnCodeMeaning": {
 			"description": "deprecated: moved to ShellScriptExecutable",
 			"$ref": "jobReturnCode-schema.json"
 		},
 		"parallelism": {
-   	  		"alias": "taskLimit",
+			"alias": "taskLimit",
 			"type": "integer",
 			"minimum": 1,
 			"default": 1
@@ -77,8 +77,8 @@
 			"alias": "sigkillDelay",
 			"description": "in seconds",
 			"type": "integer",
-  			"minimum": 0,
-  			"default": 1
+			"minimum": 0,
+			"default": 1
 		},
 		"failOnErrWritten": {
 			"type": "boolean",
@@ -101,8 +101,8 @@
 				"$ref": "../common/string255-schema.json"
 			}
 		},
-		"fileTransferProfileName": {
-			"$ref": "../common/string255-schema.json"
+		"fileTransfer": {
+			"$ref": "filetransfer/fileTransfer-schema.json"
 		},
 		"title": {
 			"$ref": "../common/string255-schema.json"
@@ -122,15 +122,15 @@
 		"notification": {
 			"$ref": "notification/notification-schema.json"
 		},
-    	"isNotRestartable": {
-      		"type": "boolean",
-      		"default": false
-    	},
-        "maxWaitForStdouterr": {
-            "description": "in seconds",
-            "type": "integer",
-            "minimum": 1
-        }
+		"isNotRestartable": {
+			"type": "boolean",
+			"default": false
+		},
+		"maxWaitForStdouterr": {
+			"description": "in seconds",
+			"type": "integer",
+			"minimum": 1
+		}
 	},
 	"additionalProperties": false
 }
