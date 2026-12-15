@@ -122,7 +122,8 @@
 						"keyStore": {
 							"$ref": "#/$defs/keyStore"
 						}
-					}
+					},
+					"additionalProperties": false
 				},
 				"untrusted": {
 					"type": "object",
@@ -130,7 +131,8 @@
 						"disableCertificateHostnameVerification": {
 							"$ref": "../../common/patterns/boolean-schema.json"
 						}
-					}
+					},
+					"additionalProperties": false
 				},
 				"enabledProtocols": {
 					"$ref": "../../common/patterns/ssl/enabledProtocols-schema.json"

@@ -1,6 +1,7 @@
 {
 	"$schema": "http://json-schema.org/draft-04/schema#",
 	"title": "File Transfer Job Resource additional settings",
+	"description": "Internal settings used when a profile is deployed. Not intended for GUI display or direct user editing.",
 	"javaType": "com.sos.inventory.model.filetransfer.settings.Settings",
 	"type": "object",
 	"properties": {
