@@ -1,0 +1,68 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"title": "SFTP Fragment",
+	"_comment": "allOf is present for validator and documentation only. jsonschema2pojo uses 'extends' for code generation. allOf ensures the validator applies the base required fields.",
+	"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.SftpFragment",
+	"extends": {
+		"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.AProtocolFragment"
+	},
+	"allOf": [
+		{
+			"$ref": "abstractProtocolFragment-schema.json"
+		}
+	],
+	"type": "object",
+	"required": [
+		"connection",
+		"authentication"
+	],
+	"anyOf": [
+		{
+			"not": {
+				"required": [
+					"httpProxyFragmentName"
+				]
+			}
+		},
+		{
+			"not": {
+				"required": [
+					"socksProxyFragmentName"
+				]
+			}
+		}
+	],
+	"additionalProperties": false,
+	"properties": {
+		"jumpFragmentName": {
+			"$ref": "common-defs-schema.json#/$defs/fragmentNameRef"
+		},
+		"httpProxyFragmentName": {
+			"$ref": "common-defs-schema.json#/$defs/fragmentNameRef"
+		},
+		"socksProxyFragmentName": {
+			"$ref": "common-defs-schema.json#/$defs/fragmentNameRef"
+		},
+		"connection": {
+			"$ref": "common-defs-schema.json#/$defs/basicConnection"
+		},
+		"authentication": {
+			"$ref": "../../common/objects/sftp/authentication-schema.json"
+		},
+		"socketTimeout": {
+			"$ref": "../../common/patterns/durationSeconds-schema.json"
+		},
+		"keepAlive": {
+			"$ref": "../../common/objects/sftp/keepalive-schema.json"
+		},
+		"strictHostkeyChecking": {
+			"$ref": "../../common/patterns/boolean-schema.json"
+		},
+		"disableAutoDetectShell": {
+			"$ref": "../../common/patterns/boolean-schema.json"
+		},
+		"configurationFile": {
+			"$ref": "../../common/patterns/string-schema.json"
+		}
+	}
+}

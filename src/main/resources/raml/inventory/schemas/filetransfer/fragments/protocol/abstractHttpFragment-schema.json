@@ -1,0 +1,37 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"title": "HTTP Base - Connection and authentication settings for the HTTP / HTTPS protocol fragments.",
+	"description": "Abstract base for HTTP / HTTPS fragments. Do not instantiate directly.",
+	"_comment": "allOf is present for validator and documentation only. jsonschema2pojo uses 'extends' for code generation. allOf ensures the validator applies the base required fields.",
+	"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.AHttpFragment",
+	"extends": {
+		"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.AProtocolFragment"
+	},
+	"allOf": [
+		{
+			"$ref": "abstractProtocolFragment-schema.json"
+		}
+	],
+	"type": "object",
+	"required": [
+		"connection"
+	],
+	"additionalProperties": false,
+	"properties": {
+		"jumpFragmentName": {
+			"$ref": "common-defs-schema.json#/$defs/fragmentNameRef"
+		},
+		"httpProxyFragmentName": {
+			"$ref": "common-defs-schema.json#/$defs/fragmentNameRef"
+		},
+		"connection": {
+			"$ref": "common-defs-schema.json#/$defs/urlConnection"
+		},
+		"ssl": {
+			"$ref": "common-defs-schema.json#/$defs/ssl"
+		},
+		"httpHeaders": {
+			"$ref": "../../common/objects/httpHeaders-schema.json"
+		}
+	}
+}

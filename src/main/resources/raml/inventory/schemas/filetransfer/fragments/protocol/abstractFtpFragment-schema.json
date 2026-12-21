@@ -1,0 +1,74 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"title": "FTP Base - Connection and authentication settings for the FTP / FTPS fragments.",
+	"description": "Abstract base for FTP / FTPS fragments. Do not instantiate directly.",
+	"_comment": "allOf is present for validator and documentation only. jsonschema2pojo uses 'extends' for code generation. allOf ensures the validator applies the base required fields.",
+	"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.AFtpFragment",
+	"extends": {
+		"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.AProtocolFragment"
+	},
+	"allOf": [
+		{
+			"$ref": "abstractProtocolFragment-schema.json"
+		}
+	],
+	"type": "object",
+	"required": [
+		"connection",
+		"authentication"
+	],
+	"anyOf": [
+		{
+			"not": {
+				"required": [
+					"httpProxyFragmentName"
+				]
+			}
+		},
+		{
+			"not": {
+				"required": [
+					"socksProxyFragmentName"
+				]
+			}
+		}
+	],
+	"additionalProperties": false,
+	"properties": {
+		"jumpFragmentName": {
+			"$ref": "common-defs-schema.json#/$defs/fragmentNameRef"
+		},
+		"httpProxyFragmentName": {
+			"$ref": "common-defs-schema.json#/$defs/fragmentNameRef"
+		},
+		"socksProxyFragmentName": {
+			"$ref": "common-defs-schema.json#/$defs/fragmentNameRef"
+		},
+		"connection": {
+			"$ref": "common-defs-schema.json#/$defs/basicConnection"
+		},
+		"authentication": {
+			"$ref": "common-defs-schema.json#/$defs/basicAuthentication"
+		},
+		"keepAlive": {
+			"title": "Optional FTP keep-alive settings. Omit the property to disable keep-alive.",
+			"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.ftp.FtpKeepAlive",
+			"type": "object",
+			"required": [
+				"timeout"
+			],
+			"additionalProperties": false,
+			"properties": {
+				"timeout": {
+					"$ref": "../../common/patterns/durationMillis-schema.json",
+					"default": "180s",
+					"description": "Keep-alive timeout."
+				}
+			}
+		},
+		"transferMode": {
+			"$ref": "../../common/patterns/ftp/transferMode-schema.json",
+			"default": "binary"
+		}
+	}
+}

@@ -1,0 +1,16 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"title": "Transfer zero-byte files: 'true', 'false', 'strict', 'relaxed', or a single variable reference.",
+	"type": "string",
+	"pattern": "^(true|false|strict|relaxed|\\$\\{[\\p{L}_][\\p{L}\\p{N}_]*\\})$",
+	"x-ui-options": {
+		"type": "combobox",
+		"options": [
+			"true",
+			"false",
+			"strict",
+			"relaxed",
+			"${VAR}"
+		]
+	}
+}

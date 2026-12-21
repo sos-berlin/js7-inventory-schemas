@@ -1,0 +1,20 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"title": "Rename",
+	"javaType": "com.sos.inventory.model.filetransfer.profile.common.Rename",
+	"type": "object",
+	"description": "Rename rule. Usable by any profile.",
+	"additionalProperties": false,
+	"required": [
+		"search",
+		"replace"
+	],
+	"properties": {
+		"search": {
+			"$ref": "../../common/patterns/string-schema.json"
+		},
+		"replace": {
+			"$ref": "../../common/patterns/string-schema.json"
+		}
+	}
+}

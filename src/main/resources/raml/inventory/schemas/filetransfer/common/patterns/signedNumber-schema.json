@@ -1,0 +1,6 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"description": "A non-negative integer, -1, or a single variable reference such as ${VAR}. Used for MaxFiles.",
+	"type": "string",
+	"pattern": "^(-1|[0-9]+|\\$\\{[\\p{L}_][\\p{L}\\p{N}_]*\\})$"
+}

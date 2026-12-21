@@ -1,0 +1,29 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"title": "Result Set",
+	"javaType": "com.sos.inventory.model.filetransfer.profile.source.ResultSet",
+	"type": "object",
+	"additionalProperties": false,
+	"properties": {
+		"file": {
+			"$ref": "../../common/patterns/string-schema.json"
+		},
+		"countCheck": {
+			"javaType": "com.sos.inventory.model.filetransfer.profile.source.CheckResultSetCount",
+			"type": "object",
+			"additionalProperties": false,
+			"required": [
+				"expectedCount",
+				"raiseErrorIf"
+			],
+			"properties": {
+				"expectedCount": {
+					"$ref": "../../common/patterns/number-schema.json"
+				},
+				"raiseErrorIf": {
+					"$ref": "../../common/patterns/string-schema.json"
+				}
+			}
+		}
+	}
+}

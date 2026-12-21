@@ -1,0 +1,73 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"title": "Target Options",
+	"javaType": "com.sos.inventory.model.filetransfer.profile.target.TargetOptions",
+	"type": "object",
+	"additionalProperties": false,
+	"properties": {
+		"appendFiles": {
+			"$ref": "../../common/patterns/boolean-schema.json"
+		},
+		"atomicity": {
+			"javaType": "com.sos.inventory.model.filetransfer.profile.target.Atomicity",
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"atomicPrefix": {
+					"$ref": "../../common/patterns/string-schema.json"
+				},
+				"atomicSuffix": {
+					"$ref": "../../common/patterns/string-schema.json"
+				}
+			}
+		},
+		"checkSize": {
+			"$ref": "../../common/patterns/boolean-schema.json"
+		},
+		"cumulateFiles": {
+			"javaType": "com.sos.inventory.model.filetransfer.profile.target.CumulateFiles",
+			"type": "object",
+			"additionalProperties": false,
+			"required": [
+				"filename",
+				"separator"
+			],
+			"properties": {
+				"delete": {
+					"$ref": "../../common/patterns/boolean-schema.json"
+				},
+				"filename": {
+					"$ref": "../../common/patterns/string-schema.json"
+				},
+				"separator": {
+					"$ref": "../../common/patterns/string-schema.json"
+				}
+			}
+		},
+		"compressFiles": {
+			"javaType": "com.sos.inventory.model.filetransfer.profile.target.CompressFiles",
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"extension": {
+					"$ref": "../../common/patterns/string-schema.json"
+				}
+			}
+		},
+		"createIntegrityHashFile": {
+			"$ref": "../../common/patterns/boolean-schema.json"
+		},
+		"keepModificationDate": {
+			"$ref": "../../common/patterns/boolean-schema.json"
+		},
+		"disableMakeDirectories": {
+			"$ref": "../../common/patterns/boolean-schema.json"
+		},
+		"disableOverwriteFiles": {
+			"$ref": "../../common/patterns/boolean-schema.json"
+		},
+		"resumeFiles": {
+			"$ref": "../../common/patterns/boolean-schema.json"
+		}
+	}
+}

@@ -1,0 +1,24 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"title": "Profile",
+	"javaType": "com.sos.inventory.model.filetransfer.profile.ProfileBase",
+	"type": "object",
+	"additionalProperties": false,
+	"required": [
+		"operation"
+	],
+	"properties": {
+		"alternativeProfileName": {
+			"$ref": "../common/patterns/string-schema.json"
+		},
+		"operation": {
+			"type": "string",
+			"enum": [
+				"COPY",
+				"MOVE",
+				"REMOVE",
+				"GETLIST"
+			]
+		}
+	}
+}

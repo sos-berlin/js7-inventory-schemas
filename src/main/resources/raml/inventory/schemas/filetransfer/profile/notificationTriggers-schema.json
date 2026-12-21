@@ -1,0 +1,68 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"title": "Notification triggers. At least one of onError, onSuccess, onEmptyFiles must be set.",
+	"javaType": "com.sos.inventory.model.filetransfer.profile.NotificationTriggers",
+	"type": "object",
+	"additionalProperties": false,
+	"anyOf": [
+		{
+			"required": [
+				"onError"
+			]
+		},
+		{
+			"required": [
+				"onSuccess"
+			]
+		},
+		{
+			"required": [
+				"onEmptyFiles"
+			]
+		}
+	],
+	"properties": {
+		"onError": {
+			"title": "Notification on error.",
+			"javaType": "com.sos.inventory.model.filetransfer.profile.NotificationTriggerOnError",
+			"type": "object",
+			"additionalProperties": false,
+			"required": [
+				"mailFragmentName"
+			],
+			"properties": {
+				"mailFragmentName": {
+					"$ref": "../common/patterns/string-schema.json"
+				}
+			}
+		},
+		"onSuccess": {
+			"title": "Notification on success.",
+			"javaType": "com.sos.inventory.model.filetransfer.profile.NotificationTriggerOnSuccess",
+			"type": "object",
+			"additionalProperties": false,
+			"required": [
+				"mailFragmentName"
+			],
+			"properties": {
+				"mailFragmentName": {
+					"$ref": "../common/patterns/string-schema.json"
+				}
+			}
+		},
+		"onEmptyFiles": {
+			"title": "Notification when no files are found.",
+			"javaType": "com.sos.inventory.model.filetransfer.profile.NotificationTriggerOnEmptyFiles",
+			"type": "object",
+			"additionalProperties": false,
+			"required": [
+				"mailFragmentName"
+			],
+			"properties": {
+				"mailFragmentName": {
+					"$ref": "../common/patterns/string-schema.json"
+				}
+			}
+		}
+	}
+}

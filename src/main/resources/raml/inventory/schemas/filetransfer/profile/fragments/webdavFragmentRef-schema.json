@@ -1,0 +1,48 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"title": "WebDAV Protocol Fragment Reference",
+	"_comment": "allOf is present for and documentation validator only. jsonschema2pojo uses 'extends' for code generation. allOf ensures the validator applies the base required fields.",
+	"javaType": "com.sos.inventory.model.filetransfer.profile.fragments.WebdavFragmentRef",
+	"extends": {
+		"javaType": "com.sos.inventory.model.filetransfer.profile.fragments.FragmentRefBase"
+	},
+	"allOf": [
+		{
+			"$ref": "fragmentRefBase-schema.json"
+		}
+	],
+	"type": "object",
+	"additionalProperties": false,
+	"properties": {
+		"httpHeaders": {
+			"$ref": "../../common/objects/httpHeaders-schema.json"
+		},
+		"rename": {
+			"$ref": "../common/rename-schema.json"
+		},
+		"processing": {
+			"title": "WebDAV processing options.",
+			"javaType": "com.sos.inventory.model.filetransfer.profile.fragments.WebdavFragmentRefProcessing",
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"postProcessing": {
+					"javaType": "com.sos.inventory.model.filetransfer.profile.fragments.WebdavFragmentRefPostProcessing",
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"commandAfterOperationOnSuccess": {
+							"$ref": "../../common/patterns/string-schema.json"
+						},
+						"commandAfterOperationOnError": {
+							"$ref": "../../common/patterns/string-schema.json"
+						},
+						"commandAfterOperationFinal": {
+							"$ref": "../../common/patterns/string-schema.json"
+						}
+					}
+				}
+			}
+		}
+	}
+}

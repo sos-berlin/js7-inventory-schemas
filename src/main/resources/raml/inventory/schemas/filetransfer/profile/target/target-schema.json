@@ -1,0 +1,23 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"title": "Target",
+	"javaType": "com.sos.inventory.model.filetransfer.profile.Target",
+	"type": "object",
+	"description": "Target of a file transfer operation.",
+	"additionalProperties": false,
+	"required": [
+		"fragment",
+		"directory"
+	],
+	"properties": {
+		"fragment": {
+			"$ref": "../fragments/fragment-schema.json"
+		},
+		"directory": {
+			"$ref": "../../common/patterns/string-schema.json"
+		},
+		"options": {
+			"$ref": "options-schema.json"
+		}
+	}
+}

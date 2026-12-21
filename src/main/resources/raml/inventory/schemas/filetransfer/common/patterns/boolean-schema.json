@@ -1,0 +1,14 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"description": "Fixed values: true, false. Or a single variable reference such as ${VAR}.",
+	"type": "string",
+	"pattern": "^(true|false|\\$\\{[\\p{L}_][\\p{L}\\p{N}_]*\\})$",
+	"x-ui-options": {
+		"type": "combobox",
+		"options": [
+			"true",
+			"false",
+			"${VAR}"
+		]
+	}
+}

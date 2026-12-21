@@ -1,0 +1,100 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"title": "Azure - Connection and authentication settings for the Azure Blob Storage protocol fragments.",
+	"_comment": "allOf is present for validator and documentation only. jsonschema2pojo uses 'extends' for code generation. allOf ensures the validator applies the base required fields.",
+	"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.AzureBlobStorageFragment",
+	"extends": {
+		"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.AHttpFragment"
+	},
+	"allOf": [
+		{
+			"$ref": "abstractHttpFragment-schema.json"
+		}
+	],
+	"type": "object",
+	"required": [
+		"connection",
+		"authentication"
+	],
+	"additionalProperties": false,
+	"properties": {
+		"authentication": {
+			"title": "Azure Blob Storage authentication. Provide either 'sharedKey' or 'sasToken'.",
+			"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.azure.AzureBSAuthentication",
+			"type": "object",
+			"oneOf": [
+				{
+					"required": [
+						"sharedKey"
+					],
+					"not": {
+						"required": [
+							"sasToken"
+						]
+					}
+				},
+				{
+					"required": [
+						"sasToken"
+					],
+					"not": {
+						"required": [
+							"sharedKey"
+						]
+					}
+				}
+			],
+			"additionalProperties": false,
+			"properties": {
+				"accountName": {
+					"_comment": "enc: true means the field supports encryption.",
+					"x-ui-options": {
+						"enc": true
+					},
+					"$ref": "../../common/patterns/string-schema.json"
+				},
+				"containerName": {
+					"_comment": "enc: true means the field supports encryption.",
+					"x-ui-options": {
+						"enc": true
+					},
+					"$ref": "../../common/patterns/string-schema.json"
+				},
+				"apiVersion": {
+					"$ref": "../../common/patterns/string-schema.json"
+				},
+				"sharedKey": {
+					"title": "Shared key authentication.",
+					"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.azure.AzureBSAuthSharedKey",
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"accountKey": {
+							"$ref": "../../common/patterns/password-schema.json"
+						}
+					},
+					"required": [
+						"accountKey"
+					]
+				},
+				"sasToken": {
+					"title": "SAS token authentication.",
+					"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.azure.AzureBSAuthSasToken",
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"accountKey": {
+							"$ref": "../../common/patterns/password-schema.json"
+						},
+						"token": {
+							"$ref": "../../common/patterns/password-schema.json"
+						}
+					},
+					"required": [
+						"token"
+					]
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,227 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"title": "SMB Fragment",
+	"_comment": "allOf is present for validator and documentation only. jsonschema2pojo uses 'extends' for code generation. allOf ensures the validator applies the base required fields.",
+	"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.SmbFragment",
+	"extends": {
+		"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.AProtocolFragment"
+	},
+	"allOf": [
+		{
+			"$ref": "abstractProtocolFragment-schema.json"
+		}
+	],
+	"type": "object",
+	"required": [
+		"connection",
+		"authentication"
+	],
+	"additionalProperties": false,
+	"properties": {
+		"connection": {
+			"title": "SMB connection settings.",
+			"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.smb.SmbConnection",
+			"type": "object",
+			"additionalProperties": false,
+			"required": [
+				"hostname"
+			],
+			"properties": {
+				"hostname": {
+					"_comment": "enc: true means the field supports encryption.",
+					"$ref": "../../common/patterns/string-schema.json",
+					"x-ui-options": {
+						"enc": true
+					}
+				},
+				"port": {
+					"$ref": "../../common/patterns/number-schema.json"
+				},
+				"sharename": {
+					"_comment": "enc: true means the field supports encryption.",
+					"$ref": "../../common/patterns/string-schema.json",
+					"x-ui-options": {
+						"enc": true
+					}
+				}
+			}
+		},
+		"authentication": {
+			"title": "SMB authentication. Provide exactly one of 'anonymous', 'guest', 'ntlm', 'kerberos', 'spnego'.",
+			"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.smb.SmbAuthentication",
+			"type": "object",
+			"additionalProperties": false,
+			"oneOf": [
+				{
+					"required": [
+						"anonymous"
+					],
+					"not": {
+						"required": [
+							"guest",
+							"ntlm",
+							"kerberos",
+							"spnego"
+						]
+					}
+				},
+				{
+					"required": [
+						"guest"
+					],
+					"not": {
+						"required": [
+							"anonymous",
+							"ntlm",
+							"kerberos",
+							"spnego"
+						]
+					}
+				},
+				{
+					"required": [
+						"ntlm"
+					],
+					"not": {
+						"required": [
+							"anonymous",
+							"guest",
+							"kerberos",
+							"spnego"
+						]
+					}
+				},
+				{
+					"required": [
+						"kerberos"
+					],
+					"not": {
+						"required": [
+							"anonymous",
+							"guest",
+							"ntlm",
+							"spnego"
+						]
+					}
+				},
+				{
+					"required": [
+						"spnego"
+					],
+					"not": {
+						"required": [
+							"anonymous",
+							"guest",
+							"ntlm",
+							"kerberos"
+						]
+					}
+				}
+			],
+			"properties": {
+				"anonymous": {
+					"title": "Anonymous authentication (no credentials).",
+					"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.smb.SmbAuthAnonymous",
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {}
+				},
+				"guest": {
+					"title": "Guest authentication.",
+					"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.smb.SmbAuthGuest",
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"account": {
+							"$ref": "../../common/patterns/string-schema.json"
+						}
+					}
+				},
+				"ntlm": {
+					"title": "NTLM authentication.",
+					"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.smb.SmbAuthNtlm",
+					"type": "object",
+					"additionalProperties": false,
+					"required": [
+						"account",
+						"password"
+					],
+					"properties": {
+						"account": {
+							"$ref": "../../common/patterns/string-schema.json"
+						},
+						"password": {
+							"$ref": "../../common/patterns/password-schema.json"
+						},
+						"domain": {
+							"_comment": "enc: true means the field supports encryption.",
+							"$ref": "../../common/patterns/string-schema.json",
+							"x-ui-options": {
+								"enc": true
+							}
+						}
+					}
+				},
+				"kerberos": {
+					"title": "Kerberos authentication.",
+					"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.smb.SmbAuthKerberos",
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"account": {
+							"$ref": "../../common/patterns/string-schema.json"
+						},
+						"password": {
+							"$ref": "../../common/patterns/password-schema.json"
+						},
+						"domain": {
+							"_comment": "enc: true means the field supports encryption.",
+							"$ref": "../../common/patterns/string-schema.json",
+							"x-ui-options": {
+								"enc": true
+							}
+						},
+						"loginContextName": {
+							"_comment": "enc: true means the field supports encryption.",
+							"$ref": "../../common/patterns/string-schema.json",
+							"x-ui-options": {
+								"enc": true
+							}
+						}
+					}
+				},
+				"spnego": {
+					"title": "SPNEGO authentication.",
+					"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.smb.SmbAuthSpnego",
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"account": {
+							"$ref": "../../common/patterns/string-schema.json"
+						},
+						"password": {
+							"$ref": "../../common/patterns/password-schema.json"
+						},
+						"domain": {
+							"_comment": "enc: true means the field supports encryption.",
+							"$ref": "../../common/patterns/string-schema.json",
+							"x-ui-options": {
+								"enc": true
+							}
+						},
+						"loginContextName": {
+							"_comment": "enc: true means the field supports encryption.",
+							"$ref": "../../common/patterns/string-schema.json",
+							"x-ui-options": {
+								"enc": true
+							}
+						}
+					}
+				}
+			}
+		},
+		"configurationFile": {
+			"$ref": "../../common/patterns/string-schema.json"
+		}
+	}
+}

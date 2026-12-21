@@ -1,0 +1,30 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"title": "Polling",
+	"javaType": "com.sos.inventory.model.filetransfer.profile.source.Polling",
+	"type": "object",
+	"additionalProperties": false,
+	"properties": {
+		"interval": {
+			"$ref": "../../common/patterns/durationSeconds-schema.json"
+		},
+		"timeout": {
+			"$ref": "../../common/patterns/durationMinutes-schema.json"
+		},
+		"minFiles": {
+			"$ref": "../../common/patterns/number-schema.json"
+		},
+		"waitForSourceFolder": {
+			"$ref": "../../common/patterns/boolean-schema.json"
+		},
+		"server": {
+			"$ref": "../../common/patterns/boolean-schema.json"
+		},
+		"serverDuration": {
+			"$ref": "../../common/patterns/durationSeconds-schema.json"
+		},
+		"forever": {
+			"$ref": "../../common/patterns/boolean-schema.json"
+		}
+	}
+}

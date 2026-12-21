@@ -1,0 +1,14 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"title": "Required SFTP authentication methods: 'password,publickey' or 'publickey,password'. Or a single variable reference such as ${VAR}.",
+	"type": "string",
+	"pattern": "^(password,publickey|publickey,password|\\$\\{[\\p{L}_][\\p{L}\\p{N}_]*\\})$",
+	"x-ui-options": {
+		"type": "combobox",
+		"options": [
+			"password,publickey",
+			"publickey,password",
+			"${VAR}"
+		]
+	}
+}

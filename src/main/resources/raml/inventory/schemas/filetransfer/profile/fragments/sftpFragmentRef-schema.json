@@ -1,0 +1,27 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"title": "SFTP Protocol Fragment Reference",
+	"_comment": "allOf is present for and documentation validator only. jsonschema2pojo uses 'extends' for code generation. allOf ensures the validator applies the base required fields.",
+	"javaType": "com.sos.inventory.model.filetransfer.profile.fragments.SftpFragmentRef",
+	"extends": {
+		"javaType": "com.sos.inventory.model.filetransfer.profile.fragments.FragmentRefBase"
+	},
+	"allOf": [
+		{
+			"$ref": "fragmentRefBase-schema.json"
+		}
+	],
+	"type": "object",
+	"additionalProperties": false,
+	"properties": {
+		"processing": {
+			"$ref": "../../common/objects/processing-schema.json"
+		},
+		"rename": {
+			"$ref": "../common/rename-schema.json"
+		},
+		"useZlibCompression": {
+			"$ref": "../../common/patterns/boolean-schema.json"
+		}
+	}
+}

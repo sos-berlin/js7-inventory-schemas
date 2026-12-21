@@ -1,0 +1,15 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"title": "FTP transfer mode. Fixed values: binary, ascii. Or a single variable reference such as ${VAR}.",
+	"description": "default: binary",
+	"type": "string",
+	"pattern": "^(binary|ascii|\\$\\{[\\p{L}_][\\p{L}\\p{N}_]*\\})$",
+	"x-ui-options": {
+		"type": "combobox",
+		"options": [
+			"binary",
+			"ascii",
+			"${VAR}"
+		]
+	}
+}

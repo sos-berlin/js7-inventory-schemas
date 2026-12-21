@@ -1,0 +1,83 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"title": "Jump Fragment",
+	"_comment": "allOf is present for validator and documentation only. jsonschema2pojo uses 'extends' for code generation. allOf ensures the validator applies the base required fields.",
+	"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.JumpFragment",
+	"extends": {
+		"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.AProtocolFragment"
+	},
+	"allOf": [
+		{
+			"$ref": "abstractProtocolFragment-schema.json"
+		}
+	],
+	"type": "object",
+	"required": [
+		"connection",
+		"authentication",
+		"yadeClientCommand"
+	],
+	"oneOf": [
+		{
+			"not": {
+				"required": [
+					"httpProxyFragmentName"
+				]
+			}
+		},
+		{
+			"not": {
+				"required": [
+					"socksProxyFragmentName"
+				]
+			}
+		}
+	],
+	"additionalProperties": false,
+	"properties": {
+		"httpProxyFragmentName": {
+			"$ref": "common-defs-schema.json#/$defs/fragmentNameRef"
+		},
+		"socksProxyFragmentName": {
+			"$ref": "common-defs-schema.json#/$defs/fragmentNameRef"
+		},
+		"connection": {
+			"$ref": "common-defs-schema.json#/$defs/basicConnection"
+		},
+		"authentication": {
+			"$ref": "../../common/objects/sftp/authentication-schema.json"
+		},
+		"socketTimeout": {
+			"$ref": "../../common/patterns/durationSeconds-schema.json"
+		},
+		"keepAlive": {
+			"$ref": "../../common/objects/sftp/keepalive-schema.json"
+		},
+		"strictHostkeyChecking": {
+			"$ref": "../../common/patterns/boolean-schema.json"
+		},
+		"configurationFile": {
+			"$ref": "../../common/patterns/string-schema.json"
+		},
+		"yadeClientCommand": {
+			"$ref": "../../common/patterns/string-schema.json"
+		},
+		"tempDirectoryParent": {
+			"$ref": "../../common/patterns/string-schema.json"
+		},
+		"jumpProcessing": {
+			"title": "SFTP processing options on the jump host.",
+			"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.jump.JumpProcessing",
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"processing": {
+					"$ref": "../../common/objects/processing-schema.json"
+				},
+				"platform": {
+					"$ref": "../../common/patterns/jump/platform-schema.json"
+				}
+			}
+		}
+	}
+}

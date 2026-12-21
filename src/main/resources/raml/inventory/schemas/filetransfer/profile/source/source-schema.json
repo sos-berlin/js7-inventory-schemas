@@ -1,0 +1,23 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"title": "Source",
+	"javaType": "com.sos.inventory.model.filetransfer.profile.Source",
+	"type": "object",
+	"description": "Source of a file transfer operation.",
+	"additionalProperties": false,
+	"required": [
+		"fragment",
+		"selection"
+	],
+	"properties": {
+		"fragment": {
+			"$ref": "../fragments/fragment-schema.json"
+		},
+		"selection": {
+			"$ref": "selection-schema.json"
+		},
+		"options": {
+			"$ref": "options-schema.json"
+		}
+	}
+}

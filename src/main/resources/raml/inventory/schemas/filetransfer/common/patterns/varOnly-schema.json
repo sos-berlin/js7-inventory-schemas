@@ -1,0 +1,6 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"description": "A single variable reference such as ${VAR}.",
+	"type": "string",
+	"pattern": "^\\$\\{[\\p{L}_][\\p{L}\\p{N}_]*\\}$"
+}

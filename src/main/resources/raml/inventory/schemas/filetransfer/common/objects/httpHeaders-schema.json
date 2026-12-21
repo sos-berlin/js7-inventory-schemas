@@ -1,0 +1,9 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"title": "HTTP Headers",
+	"javaType": "com.sos.inventory.model.filetransfer.common.HttpHeaders",
+	"type": "object",
+	"additionalProperties": {
+		"$ref": "../../common/patterns/string-schema.json"
+	}
+}

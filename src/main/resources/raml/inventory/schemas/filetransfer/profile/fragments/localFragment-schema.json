@@ -1,0 +1,16 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"title": "Local Protocol Fragment Reference",
+	"description": "Local source/target options",
+	"javaType": "com.sos.inventory.model.filetransfer.profile.fragments.Local",
+	"type": "object",
+	"additionalProperties": false,
+	"properties": {
+		"processing": {
+			"$ref": "../../common/objects/processing-schema.json"
+		},
+		"rename": {
+			"$ref": "../common/rename-schema.json"
+		}
+	}
+}

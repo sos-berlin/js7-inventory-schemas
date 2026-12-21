@@ -1,0 +1,15 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"title": "FTP security mode. Fixed values: explicit, implicit. Or a single variable reference such as ${VAR}.",
+	"description": "default: explicit",
+	"type": "string",
+	"pattern": "^(explicit|implicit|\\$\\{[\\p{L}_][\\p{L}\\p{N}_]*\\})$",
+	"x-ui-options": {
+		"type": "combobox",
+		"options": [
+			"explicit",
+			"implicit",
+			"${VAR}"
+		]
+	}
+}

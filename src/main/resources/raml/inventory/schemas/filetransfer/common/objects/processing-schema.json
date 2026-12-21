@@ -1,0 +1,68 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"title": "Processing options.",
+	"javaType": "com.sos.inventory.model.filetransfer.common.Processing",
+	"type": "object",
+	"additionalProperties": false,
+	"properties": {
+		"preProcessing": {
+			"javaType": "com.sos.inventory.model.filetransfer.common.PreProcessing",
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"commandBeforeFile": {
+					"javaType": "com.sos.inventory.model.filetransfer.common.CommandBeforeFile",
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"command": {
+							"$ref": "../patterns/string-schema.json"
+						},
+						"enableForSkippedTransfer": {
+							"$ref": "../patterns/boolean-schema.json"
+						}
+					}
+				},
+				"commandBeforeOperation": {
+					"$ref": "../patterns/string-schema.json"
+				}
+			}
+		},
+		"postProcessing": {
+			"javaType": "com.sos.inventory.model.filetransfer.common.PostProcessing",
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"commandAfterFile": {
+					"javaType": "com.sos.inventory.model.filetransfer.common.CommandAfterFile",
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"command": {
+							"$ref": "../patterns/string-schema.json"
+						},
+						"disableForSkippedTransfer": {
+							"$ref": "../patterns/boolean-schema.json"
+						}
+					}
+				},
+				"commandAfterOperationOnSuccess": {
+					"$ref": "../patterns/string-schema.json"
+				},
+				"commandAfterOperationOnError": {
+					"$ref": "../patterns/string-schema.json"
+				},
+				"commandAfterOperationFinal": {
+					"$ref": "../patterns/string-schema.json"
+				},
+				"commandBeforeRename": {
+					"$ref": "../patterns/string-schema.json"
+				}
+			}
+		},
+		"commandDelimiter": {
+			"$ref": "../patterns/string-schema.json",
+			"default": ";"
+		}
+	}
+}
