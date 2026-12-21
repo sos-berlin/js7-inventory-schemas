@@ -53,9 +53,9 @@
 	"additionalProperties": false,
 	"properties": {
 		"ftp": {
+			"title": "FTP-specific options.",
 			"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.ftp.FtpOptions",
 			"type": "object",
-			"description": "FTP-specific options.",
 			"additionalProperties": false,
 			"properties": {
 				"passiveMode": {
@@ -65,9 +65,9 @@
 			}
 		},
 		"ftps": {
+			"title": "FTPS-specific options.",
 			"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.ftp.FtpsOptions",
 			"type": "object",
-			"description": "FTPS-specific options.",
 			"additionalProperties": false,
 			"required": [
 				"ssl"

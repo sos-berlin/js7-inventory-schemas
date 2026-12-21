@@ -10,7 +10,7 @@
 	],
 	"properties": {
 		"name": {
-			"description": "Name of the referenced protocol fragment.",
+			"title": "Name of the referenced protocol fragment.",
 			"$ref": "../../../common/string255Required-schema.json"
 		}
 	}

@@ -19,16 +19,16 @@
 	],
 	"properties": {
 		"jobResourceNames": {
+			"title": "Names of Job Resources that provide mail settings.",
 			"type": "array",
-			"description": "Names of Job Resources that provide mail settings.",
 			"items": {
 				"$ref": "../../common/patterns/string-schema.json"
 			}
 		},
 		"header": {
+			"title": "Mail header settings.",
 			"javaType": "com.sos.inventory.model.filetransfer.fragments.mail.MailFragmentHeader",
 			"type": "object",
-			"description": "Mail header settings.",
 			"additionalProperties": false,
 			"properties": {
 				"from": {

@@ -19,7 +19,7 @@
 	"additionalProperties": false,
 	"properties": {
 		"authentication": {
-			"description": "Azure Blob Storage authentication. Provide either 'sharedKey' or 'sasToken'.",
+			"title": "Azure Blob Storage authentication. Provide either 'sharedKey' or 'sasToken'.",
 			"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.azure.AzureBSAuthentication",
 			"type": "object",
 			"oneOf": [
@@ -47,22 +47,30 @@
 			"additionalProperties": false,
 			"properties": {
 				"accountName": {
+					"_comment": "enc: true means the field supports encryption.",
+					"x-ui-options": {
+						"enc": true
+					},
 					"$ref": "../../common/patterns/string-schema.json"
 				},
 				"containerName": {
+					"_comment": "enc: true means the field supports encryption.",
+					"x-ui-options": {
+						"enc": true
+					},
 					"$ref": "../../common/patterns/string-schema.json"
 				},
 				"apiVersion": {
 					"$ref": "../../common/patterns/string-schema.json"
 				},
 				"sharedKey": {
-					"description": "Shared key authentication.",
+					"title": "Shared key authentication.",
 					"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.azure.AzureBSAuthSharedKey",
 					"type": "object",
 					"additionalProperties": false,
 					"properties": {
 						"accountKey": {
-							"$ref": "../../common/patterns/string-schema.json"
+							"$ref": "../../common/patterns/password-schema.json"
 						}
 					},
 					"required": [
@@ -70,7 +78,7 @@
 					]
 				},
 				"sasToken": {
-					"description": "SAS token authentication.",
+					"title": "SAS token authentication.",
 					"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.azure.AzureBSAuthSasToken",
 					"type": "object",
 					"additionalProperties": false,

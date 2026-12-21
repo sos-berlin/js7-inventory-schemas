@@ -3,10 +3,14 @@
 	"title": "Specifies the mail body encoding: '7bit', 'Quoted-Printable' or 'Base64'. Or a single variable reference such as ${VAR}.",
 	"type": "string",
 	"default": "7bit",
-	"pattern": "^(7bit|Quoted-Printable|Base64|\\$\\{[A-Za-z_][A-Za-z0-9_]*\\})$",
-	"x-ui-options": [
-		"7bit",
-		"Quoted-Printable",
-		"Base64"
-	]
+	"pattern": "^(7bit|Quoted-Printable|Base64|\\$\\{[\\p{L}_][\\p{L}\\p{N}_]*\\})$",
+	"x-ui-options": {
+		"type": "combobox",
+		"options": [
+			"7bit",
+			"Quoted-Printable",
+			"Base64",
+			"${VAR}"
+		]
+	}
 }

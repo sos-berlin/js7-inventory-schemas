@@ -3,7 +3,7 @@
 	"$schema": "http://json-schema.org/draft-04/schema#",
 	"$defs": {
 		"fragmentNameRef": {
-			"description": "Name of a referenced fragment to use.",
+			"title": "Name of a referenced fragment to use.",
 			"$ref": "../../../common/string255Required-schema.json"
 		},
 		"basicConnection": {
@@ -14,34 +14,19 @@
 			],
 			"properties": {
 				"hostname": {
-					"description": "Remote host name or IP address.",
-					"$ref": "../../common/patterns/string-schema.json"
+					"title": "Remote host name or IP address.",
+					"_comment": "enc: true means the field supports encryption.",
+					"$ref": "../../common/patterns/string-schema.json",
+					"x-ui-options": {
+						"enc": true
+					}
 				},
 				"port": {
-					"description": "TCP port. Protocol-specific defaults apply (e.g. 21 for FTP/FTPS, 22 for SFTP).",
+					"title": "TCP port. Protocol-specific defaults apply (e.g. 21 for FTP/FTPS, 22 for SFTP).",
 					"$ref": "../../common/patterns/number-schema.json"
 				},
 				"connectTimeout": {
-					"description": "Connection timeout.",
-					"$ref": "../../common/patterns/durationSeconds-schema.json",
-					"default": "0"
-				}
-			},
-			"additionalProperties": false
-		},
-		"urlConnection": {
-			"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.common.UrlConnection",
-			"type": "object",
-			"required": [
-				"url"
-			],
-			"properties": {
-				"url": {
-					"description": "Full URL including scheme and path.",
-					"$ref": "../../common/patterns/string-schema.json"
-				},
-				"connectTimeout": {
-					"description": "Connection timeout.",
+					"title": "Connection timeout.",
 					"$ref": "../../common/patterns/durationSeconds-schema.json",
 					"default": "0"
 				}
@@ -56,12 +41,39 @@
 			],
 			"properties": {
 				"account": {
-					"description": "User account name.",
-					"$ref": "../../common/patterns/string-schema.json"
+					"title": "User account name.",
+					"_comment": "enc: true means the field supports encryption.",
+					"$ref": "../../common/patterns/string-schema.json",
+					"x-ui-options": {
+						"enc": true
+					}
 				},
 				"password": {
-					"description": "Password.",
+					"title": "Password.",
 					"$ref": "../../common/patterns/password-schema.json"
+				}
+			},
+			"additionalProperties": false
+		},
+		"urlConnection": {
+			"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.common.UrlConnection",
+			"type": "object",
+			"required": [
+				"url"
+			],
+			"properties": {
+				"url": {
+					"title": "Full URL including scheme and path.",
+					"_comment": "enc: true means the field supports encryption.",
+					"$ref": "../../common/patterns/string-schema.json",
+					"x-ui-options": {
+						"enc": true
+					}
+				},
+				"connectTimeout": {
+					"title": "Connection timeout.",
+					"$ref": "../../common/patterns/durationSeconds-schema.json",
+					"default": "0"
 				}
 			},
 			"additionalProperties": false
@@ -87,7 +99,7 @@
 			"additionalProperties": false
 		},
 		"ssl": {
-			"description": "TLS configuration. Choose either a trusted store or an untrusted server.",
+			"title": "TLS configuration. Choose either a trusted store or an untrusted server.",
 			"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.common.ssl.Ssl",
 			"type": "object",
 			"oneOf": [
@@ -135,7 +147,8 @@
 					"additionalProperties": false
 				},
 				"enabledProtocols": {
-					"$ref": "../../common/patterns/ssl/enabledProtocols-schema.json"
+					"title": "Comma-separated list of TLS protocol names (e.g. TLSv1.2,TLSv1.3). Or a single variable reference such as ${VAR}.",
+					"$ref": "../../common/patterns/string-schema.json"
 				}
 			},
 			"additionalProperties": false

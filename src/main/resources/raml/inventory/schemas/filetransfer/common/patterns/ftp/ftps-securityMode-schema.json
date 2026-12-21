@@ -3,9 +3,13 @@
 	"title": "FTP security mode. Fixed values: explicit, implicit. Or a single variable reference such as ${VAR}.",
 	"description": "default: explicit",
 	"type": "string",
-	"pattern": "^(explicit|implicit|\\$\\{[A-Za-z_][A-Za-z0-9_]*\\})$",
-	"x-ui-options": [
-		"explicit",
-		"implicit"
-	]
+	"pattern": "^(explicit|implicit|\\$\\{[\\p{L}_][\\p{L}\\p{N}_]*\\})$",
+	"x-ui-options": {
+		"type": "combobox",
+		"options": [
+			"explicit",
+			"implicit",
+			"${VAR}"
+		]
+	}
 }

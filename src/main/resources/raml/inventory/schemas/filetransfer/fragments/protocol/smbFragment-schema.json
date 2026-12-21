@@ -19,29 +19,37 @@
 	"additionalProperties": false,
 	"properties": {
 		"connection": {
+			"title": "SMB connection settings.",
 			"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.smb.SmbConnection",
 			"type": "object",
-			"description": "SMB connection settings.",
 			"additionalProperties": false,
 			"required": [
 				"hostname"
 			],
 			"properties": {
 				"hostname": {
-					"$ref": "../../common/patterns/string-schema.json"
+					"_comment": "enc: true means the field supports encryption.",
+					"$ref": "../../common/patterns/string-schema.json",
+					"x-ui-options": {
+						"enc": true
+					}
 				},
 				"port": {
 					"$ref": "../../common/patterns/number-schema.json"
 				},
 				"sharename": {
-					"$ref": "../../common/patterns/string-schema.json"
+					"_comment": "enc: true means the field supports encryption.",
+					"$ref": "../../common/patterns/string-schema.json",
+					"x-ui-options": {
+						"enc": true
+					}
 				}
 			}
 		},
 		"authentication": {
+			"title": "SMB authentication. Provide exactly one of 'anonymous', 'guest', 'ntlm', 'kerberos', 'spnego'.",
 			"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.smb.SmbAuthentication",
 			"type": "object",
-			"description": "SMB authentication. Provide exactly one of 'anonymous', 'guest', 'ntlm', 'kerberos', 'spnego'.",
 			"additionalProperties": false,
 			"oneOf": [
 				{
@@ -112,16 +120,16 @@
 			],
 			"properties": {
 				"anonymous": {
+					"title": "Anonymous authentication (no credentials).",
 					"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.smb.SmbAuthAnonymous",
 					"type": "object",
-					"description": "Anonymous authentication (no credentials).",
 					"additionalProperties": false,
 					"properties": {}
 				},
 				"guest": {
+					"title": "Guest authentication.",
 					"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.smb.SmbAuthGuest",
 					"type": "object",
-					"description": "Guest authentication.",
 					"additionalProperties": false,
 					"properties": {
 						"account": {
@@ -130,9 +138,9 @@
 					}
 				},
 				"ntlm": {
+					"title": "NTLM authentication.",
 					"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.smb.SmbAuthNtlm",
 					"type": "object",
-					"description": "NTLM authentication.",
 					"additionalProperties": false,
 					"required": [
 						"account",
@@ -146,14 +154,18 @@
 							"$ref": "../../common/patterns/password-schema.json"
 						},
 						"domain": {
-							"$ref": "../../common/patterns/string-schema.json"
+							"_comment": "enc: true means the field supports encryption.",
+							"$ref": "../../common/patterns/string-schema.json",
+							"x-ui-options": {
+								"enc": true
+							}
 						}
 					}
 				},
 				"kerberos": {
+					"title": "Kerberos authentication.",
 					"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.smb.SmbAuthKerberos",
 					"type": "object",
-					"description": "Kerberos authentication.",
 					"additionalProperties": false,
 					"properties": {
 						"account": {
@@ -163,17 +175,25 @@
 							"$ref": "../../common/patterns/password-schema.json"
 						},
 						"domain": {
-							"$ref": "../../common/patterns/string-schema.json"
+							"_comment": "enc: true means the field supports encryption.",
+							"$ref": "../../common/patterns/string-schema.json",
+							"x-ui-options": {
+								"enc": true
+							}
 						},
 						"loginContextName": {
-							"$ref": "../../common/patterns/string-schema.json"
+							"_comment": "enc: true means the field supports encryption.",
+							"$ref": "../../common/patterns/string-schema.json",
+							"x-ui-options": {
+								"enc": true
+							}
 						}
 					}
 				},
 				"spnego": {
+					"title": "SPNEGO authentication.",
 					"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.smb.SmbAuthSpnego",
 					"type": "object",
-					"description": "SPNEGO authentication.",
 					"additionalProperties": false,
 					"properties": {
 						"account": {
@@ -183,10 +203,18 @@
 							"$ref": "../../common/patterns/password-schema.json"
 						},
 						"domain": {
-							"$ref": "../../common/patterns/string-schema.json"
+							"_comment": "enc: true means the field supports encryption.",
+							"$ref": "../../common/patterns/string-schema.json",
+							"x-ui-options": {
+								"enc": true
+							}
 						},
 						"loginContextName": {
-							"$ref": "../../common/patterns/string-schema.json"
+							"_comment": "enc: true means the field supports encryption.",
+							"$ref": "../../common/patterns/string-schema.json",
+							"x-ui-options": {
+								"enc": true
+							}
 						}
 					}
 				}

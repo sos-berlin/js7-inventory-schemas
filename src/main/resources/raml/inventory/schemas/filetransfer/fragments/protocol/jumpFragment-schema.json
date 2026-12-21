@@ -14,7 +14,8 @@
 	"type": "object",
 	"required": [
 		"connection",
-		"authentication"
+		"authentication",
+		"yadeClientCommand"
 	],
 	"oneOf": [
 		{
@@ -65,7 +66,7 @@
 			"$ref": "../../common/patterns/string-schema.json"
 		},
 		"jumpProcessing": {
-			"description": "SFTP processing options on the jump host.",
+			"title": "SFTP processing options on the jump host.",
 			"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.jump.JumpProcessing",
 			"type": "object",
 			"additionalProperties": false,

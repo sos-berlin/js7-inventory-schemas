@@ -23,9 +23,9 @@
 	],
 	"properties": {
 		"onError": {
+			"title": "Notification on error.",
 			"javaType": "com.sos.inventory.model.filetransfer.profile.NotificationTriggerOnError",
 			"type": "object",
-			"description": "Notification on error.",
 			"additionalProperties": false,
 			"required": [
 				"mailFragmentName"
@@ -37,9 +37,9 @@
 			}
 		},
 		"onSuccess": {
+			"title": "Notification on success.",
 			"javaType": "com.sos.inventory.model.filetransfer.profile.NotificationTriggerOnSuccess",
 			"type": "object",
-			"description": "Notification on success.",
 			"additionalProperties": false,
 			"required": [
 				"mailFragmentName"
@@ -51,9 +51,9 @@
 			}
 		},
 		"onEmptyFiles": {
+			"title": "Notification when no files are found.",
 			"javaType": "com.sos.inventory.model.filetransfer.profile.NotificationTriggerOnEmptyFiles",
 			"type": "object",
-			"description": "Notification when no files are found.",
 			"additionalProperties": false,
 			"required": [
 				"mailFragmentName"

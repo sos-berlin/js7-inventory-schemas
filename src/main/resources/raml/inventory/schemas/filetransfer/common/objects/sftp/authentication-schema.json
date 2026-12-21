@@ -19,9 +19,9 @@
 			"$ref": "../../patterns/sftp/requiredAuthentications-schema.json"
 		},
 		"password": {
+			"title": "Password authentication.",
 			"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.sftp.SftpAuthPassword",
 			"type": "object",
-			"description": "Password authentication.",
 			"additionalProperties": false,
 			"required": [
 				"password"
@@ -33,15 +33,19 @@
 			}
 		},
 		"publicKey": {
+			"title": "Public key authentication.",
 			"javaType": "com.sos.inventory.model.filetransfer.fragments.protocol.sftp.SftpAuthPublicKey",
 			"type": "object",
-			"description": "Public key authentication.",
 			"additionalProperties": false,
 			"required": [
 				"file"
 			],
 			"properties": {
 				"file": {
+					"_comment": "enc: true means the field supports encryption.",
+					"x-ui-options": {
+						"enc": true
+					},
 					"$ref": "../../patterns/string-schema.json"
 				},
 				"passphrase": {
