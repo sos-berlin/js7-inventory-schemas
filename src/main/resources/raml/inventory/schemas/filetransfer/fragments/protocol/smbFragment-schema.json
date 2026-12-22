@@ -24,7 +24,8 @@
 			"type": "object",
 			"additionalProperties": false,
 			"required": [
-				"hostname"
+				"hostname",
+				"sharename"
 			],
 			"properties": {
 				"hostname": {
